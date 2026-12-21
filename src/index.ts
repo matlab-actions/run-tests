@@ -30,6 +30,7 @@ async function run() {
         HTMLModelCoverage: core.getInput("model-coverage-html"),
         SelectByTag: core.getInput("select-by-tag"),
         SelectByFolder: core.getInput("select-by-folder"),
+        FailOnNoTests: core.getBooleanInput("fail-on-no-tests"),
         Strict: core.getBooleanInput("strict"),
         UseParallel: core.getBooleanInput("use-parallel"),
         OutputDetail: core.getInput("output-detail"),

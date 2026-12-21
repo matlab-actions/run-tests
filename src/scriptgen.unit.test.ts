@@ -3,6 +3,19 @@
 import * as scriptgen from "./scriptgen.js";
 
 describe("command generation", () => {
+    it.each([
+        [undefined, "warning"],
+        [false, "warning"],
+        [true, "error"],
+    ])(
+        "handles empty results after the generated script (fail-on-no-tests: %s)",
+        (failOnNoTests, action) => {
+            expect(scriptgen.generateCommand({ FailOnNoTests: failOnNoTests })).toContain(
+                `run(testScript); if isempty(results) ${action}('MATLABActions:NoTestsRun', 'No tests ran. Check the test files and selection filters.'); end;`,
+            );
+        },
+    );
+
     it("contains genscript invocation with unspecified options", () => {
         const options: scriptgen.RunTestsOptions = {
             JUnitTestResults: "",
