@@ -52,6 +52,7 @@ jobs:
         with:
           source-folder: sample
           startup-options: -logfile output.log
+          fail-on-no-tests: true
       - name: Verify option application
         run: |
           set -e
@@ -63,6 +64,29 @@ jobs:
           grep "Done tAssumptionFailure" output.log
           grep "3 Passed" output.log
           grep "1 Incomplete" output.log
+        shell: bash
+      - name: Warn when no tests match
+        uses: ./
+        with:
+          select-by-tag: NoMatchingTestTag
+          startup-options: -logfile empty-suite.log
+          generate-summary: false
+      - name: Fail when no tests match and failure is requested
+        id: empty-suite
+        uses: ./
+        continue-on-error: true
+        with:
+          select-by-tag: NoMatchingTestTag
+          startup-options: -logfile empty-suite-failure.log
+          fail-on-no-tests: true
+          generate-summary: false
+      - name: Verify the empty-suite diagnostic and exit status
+        env:
+          OUTCOME: ${{ steps.empty-suite.outcome }}
+        run: |
+          test "$OUTCOME" = failure
+          grep -qF 'Warning: No tests ran.' empty-suite.log
+          grep -qF 'No tests ran. Check the test files and selection filters.' empty-suite-failure.log
         shell: bash
       - name: Run run-test command
         uses: ./
