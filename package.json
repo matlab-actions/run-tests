@@ -38,8 +38,6 @@
         "typescript": "^5.9.2"
     },
     "overrides": {
-        "glob@^10": {
-            "minimatch": "^11.0.8"
-        }
+        "minimatch@>=7.0.0": "^11.0.8"
     }
 }
