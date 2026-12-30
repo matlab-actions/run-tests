@@ -39,6 +39,11 @@ inputs:
       Test tag used to select test suite elements
     required: false
     default: ""
+  fail-on-no-tests:
+    description: >-
+      Fail the action if no tests ran
+    required: false
+    default: false
   test-results-pdf:
     description: >-
       File path to write test results in PDF format

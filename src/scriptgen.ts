@@ -18,6 +18,7 @@ export interface RunTestsOptions {
     HTMLModelCoverage?: string;
     SelectByTag?: string;
     SelectByFolder?: string;
+    FailOnNoTests?: boolean;
     Strict?: boolean;
     UseParallel?: boolean;
     OutputDetail?: string;
@@ -60,6 +61,7 @@ function formatMetricsCellArray(metrics: string | undefined): string {
  */
 export function generateCommand(options: RunTestsOptions): string {
     const metricsCellArray = formatMetricsCellArray(options.CodeCoverageMetrics);
+    const emptyResultAction = options.FailOnNoTests ? "error" : "warning";
     const command = `
         addpath('${path.join(import.meta.dirname, "scriptgen")}');
         testScript = genscript('Test',
@@ -84,6 +86,9 @@ export function generateCommand(options: RunTestsOptions): string {
         disp(testScript.Contents);
         fprintf('__________\\n\\n');
         run(testScript);
+        if isempty(results)
+            ${emptyResultAction}('MATLABActions:NoTestsRun', 'No tests ran. Check the test files and selection filters.');
+        end;
     `
         .replace(/$\n^\s*/gm, " ")
         .trim(); // replace ending newlines and starting spaces
